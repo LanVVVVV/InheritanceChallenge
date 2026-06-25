@@ -23,7 +23,7 @@ public static class CharacterPatch
 
     [HarmonyPatch(nameof(Character.InitializeTrait), [typeof(Character), typeof(Character)])]
     [HarmonyPrefix]
-    public static bool InitializeTraitPrefix(Character female, Character male, Character __instance)
+    public static bool InitializeTraitPrefix(Character __instance, Character female, Character male)
     {
         var female_RaceTraitList = RaceTraitListRef(female);
         var male_RaceTraitList = RaceTraitListRef(male);
