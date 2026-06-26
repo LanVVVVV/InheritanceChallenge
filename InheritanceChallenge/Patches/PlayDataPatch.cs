@@ -9,8 +9,13 @@ namespace InheritanceChallenge.Patches;
 [HarmonyPatch(typeof(PlayData), nameof(PlayData.NewFetus))]
 public static class PlayDataPatch
 {
-    private static bool ShouldSkipMonsterBranch()
+    private static bool ShouldSkipMonsterBranch(Character male)
     {
+        if (male is Tentacle)
+        {
+            return false;
+        }
+
         return Random.value < ModConfig.FemaleOffspringOfMonsterChance;
     }
 
@@ -24,21 +29,24 @@ public static class PlayDataPatch
         {
             if (codes[i].opcode == OpCodes.Isinst &&
                 codes[i].operand is System.Type clientType &&
-                clientType.Name == "Client")
+                clientType == typeof(Client))
             {
                 if ((codes[i + 1].opcode == OpCodes.Brtrue_S || codes[i + 1].opcode == OpCodes.Brtrue) &&
                     codes[i + 1].operand is Label femaleBranchLabel)
                 {
                     var injectedCodes = new List<CodeInstruction>
                     {
-                    new CodeInstruction(OpCodes.Call,
-                        AccessTools.Method(typeof(PlayDataPatch), nameof(ShouldSkipMonsterBranch))),
-                    new CodeInstruction(OpCodes.Brtrue_S, femaleBranchLabel)
+                        new CodeInstruction(OpCodes.Ldarg_2), 
+                        
+                        new CodeInstruction(OpCodes.Call,
+                            AccessTools.Method(typeof(PlayDataPatch), nameof(ShouldSkipMonsterBranch))),
+                            
+                        new CodeInstruction(OpCodes.Brtrue_S, femaleBranchLabel)
                     };
 
                     codes.InsertRange(i + 2, injectedCodes);
                     //injected = true;
-                    //ModEntry.Log("[PlayDataPatch] Transpiler Injection successful");
+                    //ModEntry.Log("[PlayDataPatch] Transpiler Injection successful!");
                     break;
                 }
             }
