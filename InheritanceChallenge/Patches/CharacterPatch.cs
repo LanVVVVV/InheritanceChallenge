@@ -2,7 +2,6 @@
 using MBMScripts;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace InheritanceChallenge.Patches;
 
@@ -27,7 +26,6 @@ public static class CharacterPatch
     {
         var female_RaceTraitList = RaceTraitListRef(female);
         var male_RaceTraitList = RaceTraitListRef(male);
-        var instance_TraitList = TraitListRef(__instance);
 
         var female_TraitInfoDictionary = GetTraitInfoDict(female);
         var male_TraitInfoDictionary = GetTraitInfoDict(male);
@@ -69,9 +67,10 @@ public static class CharacterPatch
         #endregion
 
         #region Vanilla Code: Trait76 and Trait90
-
         if (female.TraitContains(ETrait.Trait76))
         {
+            var instance_TraitList = TraitListRef(__instance);
+
             ETrait eTrait = instance_TraitList[UnityEngine.Random.Range(0, instance_TraitList.Count)];
             float traitValue = __instance.GetTraitValue(eTrait);
             switch (eTrait)
@@ -133,6 +132,9 @@ public static class CharacterPatch
         if (male.TraitContains(ETrait.Trait90) && UnityEngine.Random.Range(0f, 100f) < GameManager.GetTraitValue(ETrait.Trait90, 0))
         {
             List<ETrait> eTraitlist = new List<ETrait>();
+
+            var instance_TraitList = TraitListRef(__instance);
+
             for (int l = 0; l < instance_TraitList.Count; l++)
             {
                 ETrait eTrait = instance_TraitList[l];
