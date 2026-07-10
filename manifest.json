@@ -1,0 +1,22 @@
+﻿{
+  "version": 1,
+  "author": "LanFengVVV",
+  "mods": [
+    {
+      "id": "InheritanceChallenge",
+      "name": "Inheritance Challenge",
+      "description": "MBM.ModLoader mod for Monster Black Market — Allows a monster’s offspring to have a chance of being female and introduces other Trait Inheritance Mode to the breeding system",
+      "version": "1.1.1",
+      "package": "https://github.com/LanVVVVV/InheritanceChallenge/releases/download/v1.1.1/InheritanceChallenge.v1.1.1.zip",
+      "icon": "",
+      "modPortal": "https://f95zone.to/threads/monster-black-market-lanfengvvvs-mods.302098/#post-20649932",
+      "dependencies": "",
+      "gameVersion": "2.1.2.0",
+      "changelog": "",
+      "categories": [ "Content", "Balance"],
+      "tags": [ "Breeding" ],
+      "downloads": 0,
+      "updated": "09.07.2026"
+    }
+  ]
+}
