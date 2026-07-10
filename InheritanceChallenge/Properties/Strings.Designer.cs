@@ -22,7 +22,7 @@ namespace InheritanceChallenge.Properties {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public class Strings {
+    internal class Strings {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace InheritanceChallenge.Properties {
         ///   返回此类使用的缓存的 ResourceManager 实例。
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        public static global::System.Resources.ResourceManager ResourceManager {
+        internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("InheritanceChallenge.Properties.Strings", typeof(Strings).Assembly);
@@ -51,7 +51,7 @@ namespace InheritanceChallenge.Properties {
         ///   使用此强类型资源类的所有资源查找执行重写。
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        public static global::System.Globalization.CultureInfo Culture {
+        internal static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,7 @@ namespace InheritanceChallenge.Properties {
         /// <summary>
         ///   查找类似 The chance that a monster’s offspring will be female. 的本地化字符串。
         /// </summary>
-        public static string Config_FemaleOffspringOfMonsterChance {
+        internal static string Config_FemaleOffspringOfMonsterChance {
             get {
                 return ResourceManager.GetString("Config_FemaleOffspringOfMonsterChance", resourceCulture);
             }
@@ -72,7 +72,7 @@ namespace InheritanceChallenge.Properties {
         /// <summary>
         ///   查找类似 Select Trait Inheritance Mode 的本地化字符串。
         /// </summary>
-        public static string Config_TraitInheritanceMode {
+        internal static string Config_TraitInheritanceMode {
             get {
                 return ResourceManager.GetString("Config_TraitInheritanceMode", resourceCulture);
             }
@@ -81,7 +81,7 @@ namespace InheritanceChallenge.Properties {
         /// <summary>
         ///   查找类似 50/50 inheritance 的本地化字符串。
         /// </summary>
-        public static string Label_Inheritance50_50 {
+        internal static string Label_Inheritance50_50 {
             get {
                 return ResourceManager.GetString("Label_Inheritance50_50", resourceCulture);
             }
@@ -90,7 +90,7 @@ namespace InheritanceChallenge.Properties {
         /// <summary>
         ///   查找类似 Vanilla 的本地化字符串。
         /// </summary>
-        public static string Label_Vanilla {
+        internal static string Label_Vanilla {
             get {
                 return ResourceManager.GetString("Label_Vanilla", resourceCulture);
             }

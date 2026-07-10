@@ -5,11 +5,11 @@
     <LangVersion>14.0</LangVersion>
     <Nullable>enable</Nullable>
     <Version>1.1.0.0</Version>
-    <Authors>LanFengVVV</Authors>
-    <Company>LanFengVVV </Company>
-    <Description>$(AssemblyName) Mod for Monster Black Market, using MBM.ModLoader</Description>
-    <MBM>..\..\..\MBM.ModLoader\Monster_Black_Market_v2.1.1.0DLC - MBM.ModLoader</MBM>
-  </PropertyGroup>
+		<Authors>LanFengVVV</Authors>
+		<Description>MBM.ModLoader mod for Monster Black Market — </Description>
+		<CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+		<MBM>..\..\..\MBM.ModLoader For v2.1.2.0\Monster_Black_Market_v2.1.2.0 - MBM.ModLoader</MBM>
+	</PropertyGroup>
 
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
@@ -38,19 +38,21 @@
     </Reference>
   </ItemGroup>
 
-  <ItemGroup>
-    <Compile Update="Properties\Strings.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Strings.resx</DependentUpon>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Update="Properties\Strings.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-  </ItemGroup>
-
+	<ItemGroup>
+		<EmbeddedResource Update="Properties\Strings.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>Strings.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+		<Compile Update="Properties\Strings.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Strings.resx</DependentUpon>
+		</Compile>
+		<EmbeddedResource Update="Properties\Strings.zh-CN.resx">
+			<DependentUpon>Strings.resx</DependentUpon>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Properties\Strings.ru.resx">
+			<DependentUpon>Strings.resx</DependentUpon>
+		</EmbeddedResource>
+	</ItemGroup>
 </Project>
